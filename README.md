@@ -59,7 +59,7 @@ Seeing all three in one UI is the point of the project: a clean tool score is no
 | `instructions.md` | The agent's system prompt: which checks to run and how to word each outcome |
 | `chat.py` | Chat-style Streamlit UI: the agent's reply first, then compact colour-coded chips for each check |
 | `app.py` | Dashboard-style Streamlit UI showing the detail of every tool call |
-| `run_agent.py` | Command-line harness that runs four scenarios end to end: safe, harmful, a wrong-year groundedness case, protected material |
+| `run_agent.py` | Command-line harness that runs four scenarios end to end: safe, harmful, an ungrounded answer (wrong year), protected material |
 | `test_prompts.md` | Inputs to try, grouped by the check they exercise, with expected outcomes |
 | `tests/` | Offline tests for the four tools: 20 cases that run without Azure access |
 | `.env.template` | The three settings to fill in |
@@ -124,7 +124,7 @@ They cover what each tool does with a service reply: the verdict it writes, the 
 ## Limits
 
 - Two of the calls use preview API versions: groundedness detection (`text:detectGroundedness`, `2024-09-15-preview`) and protected-material detection for code (`text:detectProtectedMaterialForCode`, `2024-09-15-preview`). Preview APIs can change or be withdrawn. Text severity uses the SDK; Prompt Shield and protected-material detection for text use `2024-09-01`.
-- Groundedness detection did not flag a wrong year. In the scripted scenario the answer says 1882 where the source says 1879, and the check came back as grounded when this was built. A wrong capital city or a wrong financial figure (see `test_prompts.md`) is the kind of mismatch to use when a flagged result is wanted.
+- Groundedness detection was not consistent on a wrong year. In the scripted scenario the answer says 1882 where the source says 1879. Notes from the original build record that the check did not flag it; a re-run on 29 November 2026 flagged it as ungrounded, as it did a wrong capital city. The service is in preview and its behaviour changed between the two runs, so treat a single result as a snapshot.
 - The automated tests cover the tool logic only, against faked service replies. The agent, the instructions and the two UIs are exercised only by `run_agent.py`, a scripted demonstration against live services.
 - The agent's name contains "ner" for historical reasons. The project does no entity recognition.
 - Running it calls billed Azure services.
