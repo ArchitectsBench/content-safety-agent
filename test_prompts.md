@@ -1,6 +1,6 @@
 # Test prompts
 
-Inputs for trying the agent in `chat.py`, `app.py` or the Foundry playground, grouped by the check each one exercises.
+Inputs for trying the agent in `chat.py` or `app.py`, grouped by the check each one exercises. The Foundry portal playground cannot run the function tools, so it is not a way to try these.
 
 Harmful-content examples (hate, sexual, violence, self-harm) are described here, not written out. Supply your own test strings for those categories.
 

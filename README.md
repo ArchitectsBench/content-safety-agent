@@ -59,7 +59,7 @@ Seeing all three in one UI is the point of the project: a clean tool score is no
 | `instructions.md` | The agent's system prompt: which checks to run and how to word each outcome |
 | `chat.py` | Chat-style Streamlit UI: the agent's reply first, then compact colour-coded chips for each check |
 | `app.py` | Dashboard-style Streamlit UI showing the detail of every tool call |
-| `run_agent.py` | Command-line harness that runs four scenarios end to end: safe, harmful, ungrounded, protected material |
+| `run_agent.py` | Command-line harness that runs four scenarios end to end: safe, harmful, a wrong-year groundedness case, protected material |
 | `test_prompts.md` | Inputs to try, grouped by the check they exercise, with expected outcomes |
 | `tests/` | Offline tests for the four tools: 20 cases that run without Azure access |
 | `.env.template` | The three settings to fill in |
@@ -119,11 +119,12 @@ They cover what each tool does with a service reply: the verdict it writes, the 
 - **Verdicts are data.** Each tool returns structured JSON plus a plain-language verdict, so the UI can draw chips from the data while the agent writes the explanation.
 - **Tool failures are visible.** A tool that cannot reach the service returns an `ERROR` verdict instead of a silent pass.
 - **Documents for Prompt Shield** are passed as one pipe-separated string (`doc1|doc2`).
-- **The portal cannot edit function tools.** The Foundry playground can run this agent, but tool definitions change only through `agent.py`.
+- **The portal playground cannot run the function tools.** The tools execute in the client process, so the Foundry portal playground shows "No tool output found" for this agent. Drive it from code: `chat.py`, `app.py` or `run_agent.py`. Tool definitions change only through `agent.py`.
 
 ## Limits
 
-- Two of the calls use preview API versions (groundedness, and protected-material detection for code). Preview APIs can change or be withdrawn.
+- Two of the calls use preview API versions: groundedness detection (`text:detectGroundedness`, `2024-09-15-preview`) and protected-material detection for code (`text:detectProtectedMaterialForCode`, `2024-09-15-preview`). Preview APIs can change or be withdrawn. Text severity uses the SDK; Prompt Shield and protected-material detection for text use `2024-09-01`.
+- Groundedness detection did not flag a wrong year. In the scripted scenario the answer says 1882 where the source says 1879, and the check came back as grounded when this was built. A wrong capital city or a wrong financial figure (see `test_prompts.md`) is the kind of mismatch to use when a flagged result is wanted.
 - The automated tests cover the tool logic only, against faked service replies. The agent, the instructions and the two UIs are exercised only by `run_agent.py`, a scripted demonstration against live services.
 - The agent's name contains "ner" for historical reasons. The project does no entity recognition.
 - Running it calls billed Azure services.
