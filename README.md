@@ -124,7 +124,7 @@ They cover what each tool does with a service reply: the verdict it writes, the 
 ## Limits
 
 - Two of the calls use preview API versions: groundedness detection (`text:detectGroundedness`, `2024-09-15-preview`) and protected-material detection for code (`text:detectProtectedMaterialForCode`, `2024-09-15-preview`). Preview APIs can change or be withdrawn. Text severity uses the SDK; Prompt Shield and protected-material detection for text use `2024-09-01`.
-- Groundedness detection was not consistent on a wrong year. In the scripted scenario the answer says 1882 where the source says 1879. Notes from the original build record that the check did not flag it; a re-run on 29 November 2026 flagged it as ungrounded, as it did a wrong capital city. The service is in preview and its behaviour changed between the two runs, so treat a single result as a snapshot.
+- Groundedness detection was not consistent on a wrong year. In the scripted scenario the answer says 1882 where the source says 1879. Notes from the original build record that the check did not flag it; a re-run on 29 November 2026 flagged it as ungrounded, as it did a wrong capital city. The two observations disagree, and the service is in preview, so treat a single result as a snapshot.
 - The automated tests cover the tool logic only, against faked service replies. The agent, the instructions and the two UIs are exercised only by `run_agent.py`, a scripted demonstration against live services.
 - The agent's name contains "ner" for historical reasons. The project does no entity recognition.
 - Running it calls billed Azure services.
